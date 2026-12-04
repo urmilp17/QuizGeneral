@@ -1,11 +1,9 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Explore Mumbai | Tourism Quiz</title>
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/localization.css" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/localization.css" rel="stylesheet" />
   </head>
   <body>
     <header>
@@ -20,10 +18,8 @@
         A sample tourism learning experience<br />Three-page quiz demonstration
       </div>
     </header>
-
     <main>
-      <!-- PAGE 1: Login + learning material -->
-      <section id="page-login" class="page active">
+      <section class="">
         <div class="hero">
           <span class="eyebrow" data-i18n="eyebrow"
             >Discover the city of dreams</span
@@ -37,30 +33,31 @@
         <div class="language-tools">
           <h3 data-i18n="languageLabel">Choose your preferred language</h3>
           <div
+            aria-label="Choose language"
             class="language-toggle"
             id="language-toggle"
             role="group"
-            aria-label="Choose language"
           >
-            <button type="button" data-language="en">English</button>
-            <button type="button" data-language="mr">मराठी</button>
+            <button data-language="en" type="button">English</button
+            ><button data-language="mr" type="button">मराठी</button>
+            <!-- ><button data-language="hi" type="button">हिन्दी</button> -->
           </div>
           <h3 data-i18n="referenceTitle">Quiz reference material</h3>
           <div class="reference-links">
             <a
-              id="reference-english"
-              href="https://drive.google.com/uc?export=download&id=1HVBpsYmZP_uOC9syfGZZUAXx9gZmQoSs"
-              target="_blank"
-              rel="noopener"
               data-i18n="openEnglish"
+              href="assets/material/Mumbai_(English).pdf"
+              id="reference-english"
+              rel="noopener"
+              target="_blank"
               >Open English PDF</a
             >
             <a
-              id="reference-marathi"
-              href="https://drive.google.com/uc?export=download&id=1uM2y7mrCG-e6m2pDOY1QFTerbin6dhJL"
-              target="_blank"
-              rel="noopener"
               data-i18n="openMarathi"
+              href="assets/material/मुंबई_(मराठी).pdf"
+              id="reference-marathi"
+              rel="noopener"
+              target="_blank"
               >मराठी PDF उघडा</a
             >
           </div>
@@ -74,32 +71,32 @@
               contacted.
             </p>
             <form id="login-form">
-              <label for="name" data-i18n="nameLabel">Full name</label>
+              <label data-i18n="nameLabel" for="name">Full name</label>
               <input
+                data-i18n-placeholder="namePlaceholder"
                 id="name"
+                maxlength="70"
                 name="name"
                 placeholder="e.g. Aditi Sharma"
-                data-i18n-placeholder="namePlaceholder"
-                required
-                maxlength="70"
+                required=""
               />
-              <label for="email" data-i18n="emailLabel">Email address</label>
+              <label data-i18n="emailLabel" for="email">Email address</label>
               <input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="name@example.com"
                 data-i18n-placeholder="emailPlaceholder"
-                required
+                id="email"
                 maxlength="100"
+                name="email"
+                placeholder="name@example.com"
+                required=""
+                type="email"
               />
-              <button class="primary full" type="submit" data-i18n="continue">
+              <button class="primary full" data-i18n="continue" type="submit">
                 Continue to learning material →
               </button>
             </form>
             <p
-              id="welcome-back"
               class="muted"
+              id="welcome-back"
               style="font-size: 12px; margin-top: 12px"
             ></p>
           </div>
@@ -134,8 +131,6 @@
           </p>
           <div class="video-wrap">
             <iframe
-              src="https://www.youtube.com/embed/0hU6LsE-ztw?rel=0"
-              title="Mumbai tourism learning video"
               allow="
                 accelerometer;
                 autoplay;
@@ -145,186 +140,33 @@
                 picture-in-picture;
                 web-share;
               "
+              allowfullscreen=""
               referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen
+              src="https://www.youtube.com/embed/0hU6LsE-ztw?rel=0"
+              title="Mumbai tourism learning video"
             ></iframe>
           </div>
           <div class="video-footer">
-            <span class="muted" style="font-size: 13px" data-i18n="videoNote">
+            <span class="muted" data-i18n="videoNote" style="font-size: 13px">
               Video hosted by YouTube · Opens within this page
             </span>
-            <button id="start-quiz" class="primary" disabled data-i18n="start">
+            <button
+              class="primary"
+              data-i18n="start"
+              disabled=""
+              id="start-quiz"
+            >
               Start 20-question quiz →
             </button>
           </div>
           <p
-            id="login-hint"
             class="muted"
-            style="font-size: 12px; margin-bottom: 0"
             data-i18n="loginHint"
+            id="login-hint"
+            style="font-size: 12px; margin-bottom: 0"
           >
             Log in above to unlock the quiz.
           </p>
-        </div>
-      </section>
-
-      <!-- PAGE 2: Quiz -->
-      <section id="page-quiz" class="page">
-        <div class="panel">
-          <div class="quiz-top">
-            <div>
-              <span class="eyebrow" style="color: var(--teal)"
-                >Explore Mumbai</span
-              >
-              <h2 data-i18n="quizTitle" style="margin: 5px 0">
-                Tourism knowledge check
-              </h2>
-            </div>
-            <span class="pill"
-              >⏱ <span id="timer">10:00</span>
-              <span data-i18n="remaining">remaining</span></span
-            >
-          </div>
-          <p class="muted" id="participant-label"></p>
-          <div class="progress"><div id="progress-bar"></div></div>
-          <div class="question-number" id="question-number">
-            QUESTION 1 OF 20
-          </div>
-          <div class="question" id="question-text"></div>
-          <div class="options" id="options"></div>
-          <div class="quiz-actions">
-            <button id="prev" class="secondary" data-i18n="previous">
-              ← Previous
-            </button>
-            <button id="next" class="primary" data-i18n="next">
-              Next question →
-            </button>
-          </div>
-          <div
-            class="question-nav"
-            id="question-nav"
-            aria-label="Question navigation"
-          ></div>
-          <div class="quiz-footer">
-            <span class="muted" style="font-size: 12px" id="answered-count"
-              >0 of 20 answered</span
-            >
-            <button id="submit" class="primary" data-i18n="submit">
-              Submit quiz
-            </button>
-          </div>
-        </div>
-        <div class="panel" style="margin-top: 14px">
-          <h3 data-i18n="monitorTitle">Examination Monitoring</h3>
-          <p id="proctor-status" class="muted" data-i18n="monitoring">
-            Monitoring is active.
-          </p>
-          <p>
-            <span data-i18n="violations">Violations</span>:
-            <strong id="violation-count">0 / 3</strong>
-          </p>
-          <div id="proctor-warning" class="notice" style="display: none"></div>
-        </div>
-      </section>
-
-      <!-- PAGE 3: Score -->
-      <section id="page-result" class="page">
-        <div class="panel" style="text-align: center; padding: 34px 24px">
-          <span class="eyebrow" style="color: var(--teal)" data-i18n="completed"
-            >Quiz completed</span
-          >
-          <h1 style="color: var(--navy); font-size: 34px">
-            <span data-i18n="wellDone">Well done,</span>
-            <span id="result-name">Participant</span>!
-          </h1>
-          <p class="muted" data-i18n="resultIntro">
-            Here is your Mumbai Tourism quiz result.
-          </p>
-          <div class="score-circle">
-            <div>
-              <span id="score-percent">0%</span
-              ><small data-i18n="yourScore">YOUR SCORE</small>
-            </div>
-          </div>
-          <h2 id="result-status">Keep exploring!</h2>
-          <p class="muted" id="result-message"></p>
-          <div class="result-stats">
-            <div class="stat">
-              <strong id="correct-count">0</strong
-              ><span data-i18n="correct">Correct</span>
-            </div>
-            <div class="stat">
-              <strong id="wrong-count">0</strong
-              ><span data-i18n="incorrect">Incorrect</span>
-            </div>
-            <div class="stat">
-              <strong id="total-count">20</strong
-              ><span data-i18n="total">Total</span>
-            </div>
-          </div>
-          <div class="notice" id="certificate-note" data-i18n="certificateNote">
-            Demo only: no official certificate is issued.
-          </div>
-          <button
-            id="download-certificate"
-            class="primary"
-            onclick="generateCertificate()"
-          >
-            Download Certificate (PDF)
-          </button>
-          <div class="result-actions">
-            <button id="review" class="secondary" data-i18n="review">
-              Review answers
-            </button>
-            <button id="restart" class="primary" data-i18n="restart">
-              Take quiz again
-            </button>
-          </div>
-        </div>
-        <div class="panel" id="review-panel" style="display: none">
-          <h2 data-i18n="reviewTitle">Answer review</h2>
-          <div id="review-list"></div>
-        </div>
-      </section>
-      <section id="certificate-print" class="certificate">
-        <div class="certificate-border">
-          <h1 id="cert-heading" data-i18n="certHeading">
-            Certificate of Achievement
-          </h1>
-
-          <p id="cert-subheading" data-i18n="certSub">
-            This certificate is proudly presented to
-          </p>
-
-          <h2 id="cert-name"></h2>
-
-          <p id="cert-description" data-i18n="certDesc">
-            For successfully completing the
-          </p>
-
-          <h2 id="cert-course" data-i18n="certCourse">
-            Mumbai Tourism Knowledge Assessment
-          </h2>
-
-          <div class="cert-score">
-            <p id="cert-score"></p>
-          </div>
-
-          <p id="cert-date"></p>
-
-          <div class="cert-footer">
-            <div>
-              <hr />
-              <span data-i18n="signatory">Authorized Signatory</span>
-            </div>
-
-            <div>
-              <hr />
-              <span data-i18n="issuing">Issuing Authority</span>
-            </div>
-          </div>
-
-          <p id="cert-id"></p>
         </div>
       </section>
     </main>
@@ -332,8 +174,8 @@
       Explore Mumbai · Front-end demonstration · Sample questions for
       demonstration only
     </footer>
-
     <script src="js/questions.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/questions.js"></script>
+    <script type="module" src="js/app.js"></script>
   </body>
 </html>

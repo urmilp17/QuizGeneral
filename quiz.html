@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Mumbai Tourism | Quiz</title>
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/localization.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="brand-mark">मु</div>
+        <div>
+          <span data-i18n="brandName">EXPLORE MUMBAI</span>
+          <small data-i18n="brandSub">History · Heritage · Culture</small>
+        </div>
+      </div>
+      <div class="header-right" data-i18n="headerNote">
+        A sample tourism learning experience<br />Three-page quiz demonstration
+      </div>
+    </header>
+    <main>
+      <section class="">
+        <div class="panel">
+          <div class="quiz-top">
+            <div>
+              <span class="eyebrow" style="color: var(--teal)"
+                >Explore Mumbai</span
+              >
+              <h2 data-i18n="quizTitle" style="margin: 5px 0">
+                Tourism knowledge check
+              </h2>
+            </div>
+            <span class="pill"
+              >⏱ <span id="timer">10:00</span>
+              <span data-i18n="remaining">remaining</span></span
+            >
+          </div>
+          <p class="muted" id="participant-label"></p>
+          <div class="progress"><div id="progress-bar"></div></div>
+          <div class="question-number" id="question-number">
+            QUESTION 1 OF 20
+          </div>
+          <div class="question" id="question-text"></div>
+          <div class="options" id="options"></div>
+          <div class="quiz-actions">
+            <button class="secondary" data-i18n="previous" id="prev">
+              ← Previous
+            </button>
+            <button class="primary" data-i18n="next" id="next">
+              Next question →
+            </button>
+          </div>
+          <div
+            aria-label="Question navigation"
+            class="question-nav"
+            id="question-nav"
+          ></div>
+          <div class="quiz-footer">
+            <span class="muted" id="answered-count" style="font-size: 12px"
+              >0 of 20 answered</span
+            >
+            <button class="primary" data-i18n="submit" id="submit">
+              Submit quiz
+            </button>
+          </div>
+        </div>
+        <div class="panel" style="margin-top: 14px">
+          <h3 data-i18n="monitorTitle">Examination Monitoring</h3>
+          <p class="muted" data-i18n="monitoring" id="proctor-status">
+            Monitoring is active.
+          </p>
+          <p>
+            <span data-i18n="violations">Violations</span>:
+            <strong id="violation-count">0 / 3</strong>
+          </p>
+          <div class="notice" id="proctor-warning" style="display: none"></div>
+        </div>
+      </section>
+    </main>
+    <footer data-i18n="footer">
+      Explore Mumbai · Front-end demonstration · Sample questions for
+      demonstration only
+    </footer>
+    <script src="js/questions.js"></script>
+    <script src="js/questions.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

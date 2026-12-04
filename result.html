@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Mumbai Tourism | Results</title>
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/localization.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="brand-mark">मु</div>
+        <div>
+          <span data-i18n="brandName">EXPLORE MUMBAI</span>
+          <small data-i18n="brandSub">History · Heritage · Culture</small>
+        </div>
+      </div>
+      <div class="header-right" data-i18n="headerNote">
+        A sample tourism learning experience<br />Three-page quiz demonstration
+      </div>
+    </header>
+    <main>
+      <section class="">
+        <div class="panel" style="text-align: center; padding: 34px 24px">
+          <span class="eyebrow" data-i18n="completed" style="color: var(--teal)"
+            >Quiz completed</span
+          >
+          <h1 style="color: var(--navy); font-size: 34px">
+            <span data-i18n="wellDone">Well done,</span>
+            <span id="result-name">Participant</span>!
+          </h1>
+          <p class="muted" data-i18n="resultIntro">
+            Here is your Mumbai Tourism quiz result.
+          </p>
+          <div class="score-circle">
+            <div>
+              <span id="score-percent">0%</span
+              ><small data-i18n="yourScore">YOUR SCORE</small>
+            </div>
+          </div>
+          <h2 id="result-status">Keep exploring!</h2>
+          <p class="muted" id="result-message"></p>
+          <div class="result-stats">
+            <div class="stat">
+              <strong id="correct-count">0</strong
+              ><span data-i18n="correct">Correct</span>
+            </div>
+            <div class="stat">
+              <strong id="wrong-count">0</strong
+              ><span data-i18n="incorrect">Incorrect</span>
+            </div>
+            <div class="stat">
+              <strong id="total-count">20</strong
+              ><span data-i18n="total">Total</span>
+            </div>
+          </div>
+          <div class="notice" data-i18n="certificateNote" id="certificate-note">
+            Demo only: no official certificate is issued.
+          </div>
+          <button
+            class="primary"
+            id="download-certificate"
+            onclick="generateCertificate()"
+          >
+            Download Certificate (PDF)
+          </button>
+          <div class="result-actions">
+            <button class="secondary" data-i18n="review" id="review">
+              Review answers
+            </button>
+            <button class="primary" data-i18n="restart" id="restart">
+              Take quiz again
+            </button>
+          </div>
+        </div>
+        <div class="panel" id="review-panel" style="display: none">
+          <h2 data-i18n="reviewTitle">Answer review</h2>
+          <div id="review-list"></div>
+        </div>
+      </section>
+      <section class="certificate" id="certificate-print">
+        <div class="certificate-border">
+          <h1 data-i18n="certHeading" id="cert-heading">
+            Certificate of Achievement
+          </h1>
+          <p data-i18n="certSub" id="cert-subheading">
+            This certificate is proudly presented to
+          </p>
+          <h2 id="cert-name"></h2>
+          <p data-i18n="certDesc" id="cert-description">
+            For successfully completing the
+          </p>
+          <h2 data-i18n="certCourse" id="cert-course">
+            Mumbai Tourism Knowledge Assessment
+          </h2>
+          <div class="cert-score">
+            <p id="cert-score"></p>
+          </div>
+          <p id="cert-date"></p>
+          <div class="cert-footer">
+            <div>
+              <hr />
+              <span data-i18n="signatory">Authorized Signatory</span>
+            </div>
+            <div>
+              <hr />
+              <span data-i18n="issuing">Issuing Authority</span>
+            </div>
+          </div>
+          <p id="cert-id"></p>
+        </div>
+      </section>
+    </main>
+    <footer data-i18n="footer">
+      Explore Mumbai · Front-end demonstration · Sample questions for
+      demonstration only
+    </footer>
+    <script src="js/questions.js"></script>
+    <script src="js/questions.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
