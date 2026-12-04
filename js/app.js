@@ -394,6 +394,69 @@ document.addEventListener("fullscreenchange", () => {
   }
 });
 
+// Screenshot deterrence (best-effort only)
+function blurQuiz(reason) {
+    if (!proctoringActive || submitted) return;
+
+    document.body.classList.add("quiz-blurred");
+    registerViolation(reason);
+}
+
+function unblurQuiz() {
+    document.body.classList.remove("quiz-blurred");
+}
+
+// Detect window losing focus
+window.addEventListener("blur", () => {
+    blurQuiz("Browser window lost focus");
+});
+
+// Restore when window regains focus
+window.addEventListener("focus", () => {
+    unblurQuiz();
+});
+
+// Detect when tab becomes hidden
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        blurQuiz("Page became hidden");
+    } else {
+        unblurQuiz();
+    }
+});
+
+// Detect screenshot-related keyboard shortcuts where possible
+document.addEventListener("keydown", (e) => {
+    const key = e.key.toLowerCase();
+
+    const screenshotShortcut =
+        e.key === "PrintScreen" ||
+        (e.metaKey && e.shiftKey && ["3", "4", "5"].includes(key)) ||
+        (e.metaKey && e.shiftKey && key === "s") ||
+        (e.ctrlKey && e.shiftKey && key === "s");
+
+    if (screenshotShortcut) {
+        e.preventDefault();
+        blurQuiz("Possible screenshot shortcut detected");
+    }
+});
+
+document.addEventListener("keyup", (e) => {
+    if (e.key === "PrintScreen") {
+        blurQuiz("Print Screen key detected");
+    }
+});
+
+function blurForScreenshot(reason) {
+    blurQuiz(reason);
+
+    setTimeout(() => {
+        if (!document.hidden && document.hasFocus()) {
+            unblurQuiz();
+        }
+    }, 2000);
+}
+
 // Convert Western digits to Devanagari for both Marathi and Hindi.
 function toDevanagari(value) {
   if (
